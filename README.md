@@ -35,17 +35,6 @@ components/
 └── feedback/
     └── toast.tsx
 
-features/
-├── auth/
-│   ├── api.ts
-│   ├── hooks.ts
-│   └── components/
-│       └── user-avatar.tsx
-└── clock/
-    ├── components/
-    │   └── terminal-clock-in.tsx  # 从根 components/ 迁到 feature
-    ├── api.ts
-    └── hooks.ts
 
 contexts/
 └── auth-context.tsx          # 若改用 Zustand，可迁至 stores/
@@ -74,11 +63,6 @@ public/
 - `ui/` - 基础UI组件（按钮、卡片等）
 - `layout/` - 布局相关组件
 - `feedback/` - 用户反馈组件（提示、通知等）
-
-### `features/` - 功能模块
-- `auth/` - 认证功能模块
-- `clock/` - 打卡功能模块
-- 每个模块包含：`api.ts`、`hooks.ts`、`components/`
 
 ### `contexts/` - React Context
 - 全局状态管理（认证状态等）
