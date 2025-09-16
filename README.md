@@ -1,150 +1,143 @@
 
-## 🛠️ 技术栈
+# SIMPAL POS - 餐厅点餐系统
 
-- **前端框架**: Next.js 14 (App Router)
-- **UI组件**: Tailwind CSS + shadcn/ui
-- **状态管理**: React Context / Zustand
-- **类型安全**: TypeScript
-- **样式**: CSS Modules / Tailwind CSS
+一个现代化的餐厅POS（销售点）系统，基于React + TypeScript + Vite构建，提供完整的餐厅管理功能。
 
-## 📁 推荐项目结构
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Node](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)
+![React](https://img.shields.io/badge/react-18.3.1-blue.svg)
+![TypeScript](https://img.shields.io/badge/typescript-5.0+-blue.svg)
 
-```
-app/
-├── (auth)/
-│   └── login/
-│       ├── page.tsx
-│       └── _components/
-│           └── login-form.tsx
-├── (dashboard)/
-│   ├── layout.tsx
-│   ├── page.tsx
-│   └── reports/
-│       ├── page.tsx
-│       └── _components/
-│           └── report-table.tsx
-└── table/
-    └── page.tsx
+## ✨ 功能特性
 
-components/
-├── ui/
-│   ├── button.tsx
-│   └── card.tsx
-├── layout/
-│   └── sidebar.tsx            # 由原 sidebar-layout.tsx 拆到这里，通用化
-└── feedback/
-    └── toast.tsx
+### 🍽️ 点餐管理
+- **堂食点餐**: 支持桌台选择和订单管理
+- **外带点餐**: 客户信息收集和订单处理
+- **外卖配送**: 地址管理和配送费计算
+- **订单修改**: 实时修改现有订单
 
+### 🏪 餐厅管理
+- **桌台管理**: 实时桌台状态监控
+- **员工管理**: 员工登录、打卡和权限控制
+- **预约管理**: 客户预约和桌台分配
+- **模式切换**: 前台模式、桌台模式、自定义模式
 
-contexts/
-└── auth-context.tsx          # 若改用 Zustand，可迁至 stores/
+### 💳 支付系统
+- **多种支付方式**: 刷卡、现金、分单支付
+- **小费调整**: 灵活的小费管理
+- **批量处理**: 批量小费调整功能
+- **分单功能**: 订单拆分和独立支付
 
-stores/
-└── theme.store.ts
-
-lib/
-└── utils.ts
-
-services/
-└── http.ts
-
-public/
-└── ...
-```
-
-## 🏗️ 目录结构说明
-
-### `app/` - Next.js App Router
-- `(auth)/` - 认证相关页面（路由组）
-- `(dashboard)/` - 仪表板相关页面（路由组）
-- `table/` - 数据表格页面
-
-### `components/` - 通用组件
-- `ui/` - 基础UI组件（按钮、卡片等）
-- `layout/` - 布局相关组件
-- `feedback/` - 用户反馈组件（提示、通知等）
-
-### `contexts/` - React Context
-- 全局状态管理（认证状态等）
-
-### `stores/` - 状态管理
-- Zustand 状态管理（主题、用户偏好等）
-
-### `lib/` - 工具库
-- 通用工具函数
-
-### `services/` - 服务层
-- HTTP 请求封装
-- API 服务
+### 📊 数据管理
+- **实时报表**: 销售数据和统计信息
+- **交易记录**: 完整的交易历史
+- **员工考勤**: 工时统计和打卡记录
 
 ## 🚀 快速开始
 
-### 安装依赖
+### 环境要求
+- Node.js 18.0.0 或更高版本
+- npm 或 yarn 包管理器
 
+### 安装依赖
 ```bash
 npm install
-
-### 运行开发服务器
-
-```bash
-npm run dev
-
-
-在浏览器中打开 [http://localhost:3000](http://localhost:3000) 查看结果。
-
-### 构建生产版本
-
-```bash
-npm run build
-npm start
 ```
 
-## 🔐 认证说明
+### 开发环境启动
+```bash
+npm run dev
+```
+访问 [http://localhost:3000](http://localhost:3000) 查看应用
 
-- **默认员工编号**: `123456`
-- 输入正确的员工编号即可登录系统
-- 登录后可以访问打卡和报表功能
+### 生产环境构建
+```bash
+npm run build
+```
+构建后的文件将输出到 `build` 目录
 
-## 📝 开发指南
+## 📁 项目结构
 
-### 添加新功能
+```
+src/
+├── components/          # React组件
+│   ├── ui/             # 基础UI组件
+│   └── ...             # 业务组件
+├── data/               # 数据文件
+├── styles/             # 样式文件
+├── guidelines/         # 开发指南
+├── App.tsx            # 主应用组件
+└── main.tsx           # 应用入口
+```
 
-1. 在 `features/` 目录下创建新的功能模块
-2. 在 `app/` 目录下添加对应的页面
-3. 在 `components/` 目录下添加通用组件
+## 🛠️ 技术栈
 
-### 组件开发规范
+- **前端框架**: React 18.3.1
+- **类型系统**: TypeScript
+- **构建工具**: Vite 6.3.5
+- **UI组件库**: Radix UI
+- **样式方案**: Tailwind CSS
+- **状态管理**: React Hooks
+- **图标库**: Lucide React
+- **表单处理**: React Hook Form
+- **图表库**: Recharts
 
-- 使用 TypeScript 进行类型定义
-- 遵循 React Hooks 最佳实践
-- 使用 Tailwind CSS 进行样式设计
-- 组件命名采用 PascalCase
+## 📱 界面预览
 
-### 状态管理
+### 设备绑定
+- 设备注册和绑定流程
+- 安全代码验证
+- 员工PIN码登录
 
-- 全局状态使用 React Context 或 Zustand
-- 组件内部状态使用 useState/useReducer
-- API 状态使用 React Query 或 SWR
+### 点餐界面
+- 直观的菜单展示
+- 实时订单管理
+- 多种支付选项
 
-## 🤝 贡献指南
+### 管理面板
+- 桌台状态监控
+- 员工管理
+- 数据统计
 
-1. Fork 项目
-2. 创建功能分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 打开 Pull Request
+## 🔧 开发指南
+
+### 代码规范
+- 使用TypeScript进行类型检查
+- 遵循React Hooks最佳实践
+- 组件化开发，保持代码复用性
+
+### 提交规范
+- feat: 新功能
+- fix: 修复bug
+- docs: 文档更新
+- style: 代码格式调整
+- refactor: 代码重构
+- test: 测试相关
+- chore: 构建过程或辅助工具的变动
 
 ## 📄 许可证
 
-本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
+本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情
 
-## 📞 联系方式
+## 🤝 贡献指南
 
-如有问题或建议，请通过以下方式联系：
+欢迎贡献代码！请查看 [CONTRIBUTING.md](CONTRIBUTING.md) 了解如何参与项目开发。
 
-- 项目 Issues: [GitHub Issues](https://github.com/your-username/host-screen/issues)
-- 邮箱: your-email@example.com
+## 📞 支持
+
+如果您遇到任何问题或有建议，请：
+1. 查看 [Issues](https://github.com/your-username/IOSpage-Webversion/issues) 页面
+2. 创建新的Issue描述问题
+3. 或联系开发团队
+
+## 🔗 相关链接
+
+- [Figma设计稿](https://www.figma.com/design/jvJa1DlBYRDkSWrpe9Ep6L/%E4%B8%BB%E7%95%8C%E9%9D%A2--Dashboard-)
+- [Vite文档](https://vitejs.dev/)
+- [React文档](https://react.dev/)
+- [Tailwind CSS文档](https://tailwindcss.com/)
 
 ---
 
-⭐ 如果这个项目对你有帮助，请给它一个星标！
+⭐ 如果这个项目对您有帮助，请给我们一个星标！
+  
